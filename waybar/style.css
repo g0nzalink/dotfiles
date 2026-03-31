@@ -1,0 +1,201 @@
+* {
+    border: none;
+    font-size: 14px;
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", monospace;
+    min-height: 25px;
+}
+ 
+window#waybar {
+    background: transparent;
+    margin: 5px;
+}
+ 
+/* ===========================================================
+   TEMA ACTIVO - edita estos valores para cambiar el tema
+ 
+   Tema claro  → fondo: rgba(255,255,255,0.25)  texto: #1a1a1a
+   Tema oscuro → fondo: rgba(0,0,0,0.45)        texto: #e0e0e0
+   Tema neutro → fondo: rgba(128,128,128,0.20)  texto: #ffffff  (tu original)
+   =========================================================== */
+ 
+.modules-left {
+    padding-right: 3px;
+    border-radius: 0 15px 15px 0;
+    margin-top: 2px;
+    background: rgba(128, 128, 128, 0.2);   /* TEMA: cambia este rgba */
+}
+ 
+.modules-center {
+    border-radius: 15px;
+    margin-top: 2px;
+    background: rgba(128, 128, 128, 0.2);   /* TEMA: cambia este rgba */
+}
+ 
+.modules-right {
+    padding-left: 5px;
+    border-radius: 15px 0 0 15px;
+    margin-top: 2px;
+    background: rgba(128, 128, 128, 0.2);   /* TEMA: cambia este rgba */
+}
+ 
+/* ===========================================================
+   MODULOS - padding general
+   =========================================================== */
+ 
+#battery,
+#pulseaudio,
+#network,
+#memory,
+#backlight,
+#cpu,
+#temperature,
+#tray,
+#window,
+#workspaces,
+#clock,
+#custom-power {
+    padding: 0 5px;
+}
+ 
+/* ===========================================================
+   WORKSPACES
+   =========================================================== */
+ 
+#workspaces button {
+    padding: 0 5px;
+    color: #888888;                          /* TEMA: color workspace inactivo */
+    background: transparent;
+}
+ 
+#workspaces button.active {
+    background: rgba(128, 128, 128, 0.2);
+    color: #ffffff;                          /* TEMA: color workspace activo */
+}
+ 
+#workspaces button.urgent {
+    color: #FF0000;
+}
+ 
+#workspaces button:hover {
+    background: rgba(128, 128, 128, 0.3);
+    box-shadow: none;
+}
+ 
+/* ===========================================================
+   MODULOS INDIVIDUALES
+   =========================================================== */
+ 
+#window {
+    color: #888888;                          /* TEMA: titulo ventana activa */
+    font-style: italic;
+}
+ 
+#clock {
+    color: #ffffff;                          /* TEMA: color del reloj */
+}
+ 
+#cpu {
+    color: #ffffff;                          /* TEMA: color cpu normal */
+}
+ 
+#memory {
+    color: #ffffff;
+}
+ 
+#temperature {
+    color: #ffffff;
+}
+ 
+#temperature.critical {
+    color: #FF0000;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+ 
+#pulseaudio {
+    padding-top: 3px;
+    color: #ffffff;
+}
+ 
+#pulseaudio.muted {
+    color: #FF0000;
+    padding-top: 0;
+}
+ 
+#network {
+    color: #ffffff;
+}
+ 
+#network.disconnected {
+    color: #FF0000;
+}
+ 
+#backlight {
+    color: #ffffff;
+}
+ 
+/* ===========================================================
+   BATERIA
+   =========================================================== */
+ 
+#battery {
+    color: #ffffff;
+}
+ 
+#battery.charging {
+    color: #ffffff;
+    background-color: rgba(38, 166, 91, 0.5);
+}
+ 
+#battery.warning:not(.charging) {
+    background-color: #ffbe61;
+    color: black;
+}
+ 
+#battery.critical:not(.charging) {
+    background-color: #f53c3c;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+ 
+/* ===========================================================
+   TRAY Y POWER
+   =========================================================== */
+ 
+#tray {
+    color: #ffffff;
+}
+ 
+#custom-power {
+    color: #ffffff;
+    padding-right: 4px;
+}
+ 
+#custom-power:hover {
+    color: #FF0000;
+}
+
+#custom-arch {
+    padding-left: 8px;     
+    padding-right: 0px;  
+    font-size: 16px;       
+}
+ 
+/* ===========================================================
+   ANIMACION BLINK (bateria critica / temperatura critica)
+   =========================================================== */
+ 
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+ 
